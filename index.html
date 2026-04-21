@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>🍱 角色饭堂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F0FA;
+      --bg-warm: #FAF8FF;
+      --surface: #FFFFFF;
+      --surface-2: #F0EBF8;
+      --primary: #9B8EC4;
+      --primary-light: #E8E2F5;
+      --primary-dark: #7C6FAD;
+      --mint: #A8D5C5;
+      --mint-bg: #E8F5F0;
+      --mint-text: #3A7A6A;
+      --coral: #E8B4B8;
+      --coral-bg: #FDF0F2;
+      --coral-text: #A85A65;
+      --gold: #E0C8A0;
+      --gold-bg: #FBF5EB;
+      --gold-text: #9A7A4A;
+      --sky: #A8C8E0;
+      --sky-bg: #E8F2FA;
+      --sky-text: #4A7A9A;
+      --sage: #B8C8A8;
+      --sage-bg: #F0F5EA;
+      --sage-text: #5A7A4A;
+      --rose: #D4A0B8;
+      --rose-bg: #F5E8F0;
+      --rose-text: #8A4A6A;
+      --text: #4A4A52;
+      --text-2: #8A8A92;
+      --text-3: #B8B8C0;
+      --shadow: 0 4px 20px rgba(155, 142, 196, 0.12);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+      --radius: 20px;
+      --radius-lg: 24px;
+      --radius-xl: 28px;
+      --radius-full: 999px;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html { font-size:16px; }
+    body { font-family: 'Nunito', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); min-height:100dvh; padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+    ::-webkit-scrollbar { display:none; }
+    button, input, select { font-family:inherit; border:none; outline:none; background:none; }
+
+    .header { position:sticky; top:0; z-index:100; background: linear-gradient(180deg, var(--bg) 0%, rgba(245,240,250,0.9) 100%); backdrop-filter: blur(20px); padding: 16px 20px 8px; }
+    .header-inner { max-width: 560px; margin: 0 auto; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand-icon { width:44px; height:44px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: var(--radius); display:flex; align-items:center; justify-content:center; font-size: 22px; box-shadow: 0 4px 12px rgba(155, 142, 196, 0.3); animation: wiggle 3s ease-in-out infinite; }
+    @keyframes wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    .brand-text h1 { font-size: 20px; font-weight: 800; background: linear-gradient(135deg, var(--primary-dark), #B8A8D8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+    .brand-text p { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+    .header-btns { display:flex; gap:8px; }
+    .icon-btn { width:40px; height:40px; background: var(--surface); border-radius: var(--radius); display:flex; align-items:center; justify-content:center; box-shadow: var(--shadow-sm); color: var(--text-2); font-size: 18px; transition: all 0.2s; cursor: pointer; }
+    .icon-btn:active { transform: scale(0.92); background: var(--primary-light); }
+
+    .pills { max-width: 560px; margin: 0 auto; padding: 12px 20px; display:flex; gap:10px; overflow-x:auto; }
+    .pill { flex-shrink:0; padding: 10px 18px; background: var(--surface); border-radius: var(--radius-full); font-size: 13px; font-weight: 700; color: var(--text-2); box-shadow: var(--shadow-sm); display:flex; align-items:center; gap:6px; transition: all 0.2s; }
+    .pill.purple { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; box-shadow: 0 4px 16px rgba(155, 142, 196, 0.35); }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.5; }
+    .pill.purple .dot { opacity: 1; background: white; }
+
+    .main { max-width: 560px; margin: 0 auto; padding: 8px 20px 20px; }
+    .section-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 12px; padding-left: 4px; display:flex; align-items:center; gap:6px; }
+
+    .card { background: var(--surface); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow-sm); display:flex; align-items:center; gap:14px; position: relative; overflow: hidden; transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); border: 2px solid transparent; cursor: pointer; }
+    .card::after { content: ''; position: absolute; right: -20px; top: -20px; width: 80px; height: 80px; border-radius: 50%; opacity: 0.06; background: var(--card-color, var(--primary)); }
+    .card:active { transform: scale(0.97); }
+    .card.urgent { border-color: var(--coral); background: linear-gradient(135deg, var(--surface) 0%, var(--coral-bg) 100%); animation: gentle-pulse 2s ease-in-out infinite; }
+    @keyframes gentle-pulse { 0%, 100% { box-shadow: var(--shadow-sm); } 50% { box-shadow: 0 4px 20px rgba(232, 180, 184, 0.3); } }
+    .card-avatar { width: 52px; height: 52px; border-radius: var(--radius); display:flex; align-items:center; justify-content:center; font-size: 26px; background: var(--card-bg, var(--primary-light)); flex-shrink: 0; position: relative; }
+    .card-avatar .badge { position: absolute; bottom: -2px; right: -2px; width: 18px; height: 18px; background: var(--coral); border-radius: 50%; border: 2px solid white; animation: pulse-dot 2s infinite; }
+    @keyframes pulse-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.2); opacity: 0.7; } }
+    .card-body { flex: 1; min-width: 0; }
+    .card-name { font-size: 15px; font-weight: 700; color: var(--text); display:flex; align-items:center; gap:6px; }
+    .card-meta { font-size: 12px; color: var(--text-3); margin-top: 3px; display:flex; align-items:center; gap:8px; }
+    .card-meta .divider { width: 4px; height: 4px; border-radius: 50%; background: var(--text-3); opacity: 0.4; }
+    .card-progress { margin-top: 10px; display:flex; align-items:center; gap:10px; }
+    .progress-track { flex: 1; height: 6px; background: var(--bg); border-radius: var(--radius-full); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: var(--radius-full); background: linear-gradient(90deg, var(--card-color, var(--primary)), var(--card-color-2, var(--primary-light))); transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .progress-text { font-size: 11px; font-weight: 700; color: var(--card-color, var(--primary)); min-width: 40px; text-align: right; }
+    .card-tag { padding: 6px 14px; border-radius: var(--radius-full); font-size: 12px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .tag-normal { background: var(--sage-bg); color: var(--sage-text); }
+    .tag-lost { background: var(--rose-bg); color: var(--rose-text); }
+    .tag-ready { background: var(--gold-bg); color: var(--gold-text); }
+    .tag-back { background: var(--sky-bg); color: var(--sky-text); }
+    .tag-back7 { background: var(--coral-bg); color: var(--coral-text); }
+    .tag-standby { background: var(--mint-bg); color: var(--mint-text); }
+
+    .expand-more { display:flex; align-items:center; justify-content:center; gap:6px; width: 100%; padding: 14px; background: var(--surface-2); border-radius: var(--radius-lg); font-size: 13px; font-weight: 600; color: var(--primary-dark); margin-bottom: 16px; transition: all 0.2s; cursor: pointer; border: none; }
+    .expand-more:active { transform: scale(0.98); background: var(--primary-light); }
+
+    .filters { padding: 0 0 16px; }
+    .filter-row { display:flex; gap:10px; margin-bottom: 12px; }
+    .filter-select, .search-box { flex: 1; height: 44px; background: var(--surface); border-radius: var(--radius); font-size: 13px; box-shadow: var(--shadow-sm); }
+    .filter-select { padding: 0 14px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239B8EC4' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
+    .search-box { display:flex; align-items:center; gap:10px; padding: 0 14px; }
+    .search-box input { flex:1; font-size:13px; color:var(--text); }
+    .search-box input::placeholder { color: var(--text-3); }
+    .search-box svg { color: var(--primary); flex-shrink:0; }
+    .chip-row { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; }
+    .chip { flex-shrink:0; padding: 10px 18px; background: var(--surface); border-radius: var(--radius-full); font-size: 13px; font-weight: 600; color: var(--text-2); box-shadow: var(--shadow-sm); transition: all 0.2s; border: 2px solid transparent; cursor: pointer; }
+    .chip:active { transform: scale(0.95); }
+    .chip.on { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; box-shadow: 0 4px 16px rgba(155, 142, 196, 0.3); }
+
+    .load-more { padding: 20px; text-align: center; }
+    .load-more.hidden { display: none; }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+    .stat-box { background: var(--surface); border-radius: var(--radius-lg); padding: 20px; text-align: center; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+    .stat-box::before { content: ''; position: absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, var(--box-color, var(--primary)), var(--box-color-2, var(--primary-light))); }
+    .stat-num { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, var(--box-color, var(--primary)), var(--box-color-2, var(--primary-dark))); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-label { font-size: 13px; color: var(--text-2); margin-top: 4px; font-weight: 600; }
+
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(20px); border-top: 1px solid rgba(155,142,196,0.1); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .nav-inner { max-width: 560px; margin: 0 auto; display:flex; justify-content:space-around; padding: 8px 0; }
+    .nav-item { display:flex; flex-direction:column; align-items:center; gap:4px; padding: 6px 20px; color: var(--text-3); font-size: 11px; font-weight: 700; border-radius: var(--radius); transition: all 0.2s; position: relative; cursor: pointer; border: none; }
+    .nav-item.on { color: var(--primary); }
+    .nav-item.on::before { content: ''; position: absolute; top:0; left:50%; transform:translateX(-50%); width: 20px; height: 3px; background: linear-gradient(90deg, var(--primary), var(--primary-dark)); border-radius: 0 0 4px 4px; }
+    .nav-icon { width: 28px; height: 28px; display:flex; align-items:center; justify-content:center; font-size: 20px; transition: transform 0.2s; }
+    .nav-item.on .nav-icon { transform: translateY(-2px); }
+
+    .fab { position: fixed; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); right: 20px; z-index: 90; width: 56px; height: 56px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; border-radius: var(--radius-lg); display:flex; align-items:center; justify-content:center; font-size: 28px; box-shadow: 0 6px 24px rgba(155, 142, 196, 0.4); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer; border: none; }
+    .fab:active { transform: scale(0.9) rotate(90deg); }
+
+    .modal { position: fixed; inset: 0; z-index: 200; display:flex; align-items:flex-end; justify-content:center; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+    .modal.open { pointer-events: auto; opacity: 1; }
+    .modal-bg { position: absolute; inset: 0; background: rgba(74, 74, 82, 0.3); backdrop-filter: blur(4px); }
+    .modal-sheet { position: relative; width: 100%; max-width: 560px; max-height: 85vh; background: var(--surface); border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding: 16px 24px calc(24px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); overflow-y: auto; }
+    .modal.open .modal-sheet { transform: translateY(0); }
+    .modal-bar { width: 40px; height: 5px; background: var(--primary-light); border-radius: var(--radius-full); margin: 0 auto 20px; }
+    .modal-head { display:flex; align-items:center; justify-content:space-between; margin-bottom: 24px; }
+    .modal-head h2 { font-size: 20px; font-weight: 800; background: linear-gradient(135deg, var(--primary-dark), #B8A8D8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .modal-close { width: 36px; height: 36px; background: var(--bg); border-radius: var(--radius); display:flex; align-items:center; justify-content:center; color: var(--text-2); font-size: 20px; cursor: pointer; border: none; }
+    .modal-close:active { background: var(--primary-light); }
+
+    .field { margin-bottom: 16px; }
+    .field label { display:block; font-size: 13px; font-weight: 700; color: var(--text-2); margin-bottom: 8px; padding-left: 4px; }
+    .field input { width: 100%; height: 52px; background: var(--bg); border-radius: var(--radius); padding: 0 18px; font-size: 15px; font-weight: 600; color: var(--text); transition: all 0.2s; border: none; }
+    .field input:focus { background: var(--surface-2); box-shadow: 0 0 0 3px var(--primary-light); }
+    .field-row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hint { padding: 12px 16px; background: var(--mint-bg); border-radius: var(--radius); font-size: 13px; color: var(--mint-text); font-weight: 600; margin-top: 8px; }
+    .err { padding: 12px 16px; background: var(--coral-bg); border-radius: var(--radius); font-size: 13px; color: var(--coral-text); font-weight: 600; margin-top: 8px; }
+    .btn-row { display:flex; gap: 12px; margin-top: 24px; }
+    .btn { flex:1; height: 52px; border-radius: var(--radius); font-size: 15px; font-weight: 700; display:flex; align-items:center; justify-content:center; transition: all 0.2s; cursor: pointer; border: none; }
+    .btn:active { transform: scale(0.97); }
+    .btn-ghost { background: var(--bg); color: var(--text-2); }
+    .btn-main { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; box-shadow: 0 4px 16px rgba(155, 142, 196, 0.35); }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+    .choice { background: var(--bg); border-radius: var(--radius-lg); padding: 24px 12px; text-align: center; transition: all 0.2s; border: 2px solid transparent; cursor: pointer; }
+    .choice:active { transform: scale(0.95); border-color: var(--primary); background: var(--primary-light); }
+    .choice-emoji { font-size: 36px; margin-bottom: 8px; }
+    .choice-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .choice-desc { font-size: 11px; color: var(--text-2); margin-top: 4px; line-height: 1.5; }
+
+    .empty { display:flex; flex-direction:column; align-items:center; padding: 60px 20px; text-align: center; }
+    .empty-emoji { font-size: 64px; margin-bottom: 16px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .empty h3 { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .empty p { font-size: 14px; color: var(--text-2); }
+
+    .export-btn { display:flex; align-items:center; justify-content:center; gap:8px; width: 100%; padding: 16px; background: linear-gradient(135deg, var(--primary-light) 0%, var(--rose-bg) 100%); border-radius: var(--radius-lg); font-size: 15px; font-weight: 700; color: var(--primary-dark); margin-top: 8px; transition: all 0.2s; cursor: pointer; border: none; }
+    .export-btn:active { transform: scale(0.98); }
+
+    .sync-section { background: var(--surface); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+    .sync-section h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+    .sync-url { width: 100%; padding: 12px; background: var(--bg); border-radius: var(--radius); font-size: 13px; color: var(--text-2); word-break: break-all; margin-bottom: 12px; }
+    .sync-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; border-radius: var(--radius); font-size: 14px; font-weight: 700; cursor: pointer; border: none; }
+    .sync-btn:active { transform: scale(0.98); }
+
+    .hidden { display: none !important; }
+    .fade-in { animation: fadeIn 0.4s ease-out both; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🍱</div>
+      <div class="brand-text">
+        <h1>角色饭堂</h1>
+        <p id="header-sub">今天也要好好吃饭～</p>
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="icon-btn" onclick="exportData()" title="导出">💾</button>
+      <button class="icon-btn" onclick="showHelp()" title="帮助">💡</button>
+    </div>
+  </div>
+</header>
+
+<div class="pills" id="pills-bar">
+  <div class="pill purple"><span class="dot"></span><span id="pill-urgent">0</span> 待操作</div>
+  <div class="pill">共 <span id="pill-total">0</span> 个</div>
+  <div class="pill"><span id="pill-lost">0</span> 流失</div>
+  <div class="pill"><span id="pill-back">0</span> 任务</div>
+  <div class="pill"><span id="pill-feed">0</span> 放饭</div>
+</div>
+
+<main class="main">
+  <section id="tab-today" class="tab-page"></section>
+
+  <section id="tab-roles" class="tab-page hidden">
+    <div class="filters">
+      <div class="filter-row">
+        <select class="filter-select" id="sel-account" onchange="filterAccount()"><option value="">全部账号</option></select>
+        <select class="filter-select" id="sel-server" onchange="filterServer()"><option value="">全部服务器</option></select>
+      </div>
+      <div class="filter-row">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="inp-search" placeholder="搜索角色..." oninput="filterSearch()">
+        </div>
+        <select class="filter-select" style="flex:0 0 auto;min-width:100px" id="sel-sort" onchange="changeSort()">
+          <option value="status">按状态</option>
+          <option value="name">按名称</option>
+          <option value="server">按服务器</option>
+          <option value="account">按账号</option>
+        </select>
+      </div>
+      <div class="chip-row">
+        <button class="chip on" data-f="" onclick="filterStatus('')">全部</button>
+        <button class="chip" data-f="lost" onclick="filterStatus('lost')">💔 流失</button>
+        <button class="chip" data-f="ready" onclick="filterStatus('ready')">✨ 可回归</button>
+        <button class="chip" data-f="back" onclick="filterStatus('back')">🎯 任务中</button>
+        <button class="chip" data-f="back7" onclick="filterStatus('back7')">⚡ 待操作</button>
+        <button class="chip" data-f="normal" onclick="filterStatus('normal')">🍚 放饭</button>
+      </div>
+    </div>
+    <div style="padding:0 4px 12px;font-size:12px;color:var(--text-3);font-weight:600" id="list-count"></div>
+    <div id="list-body"></div>
+    <div class="load-more hidden" id="load-more">
+      <button class="expand-more" onclick="loadMore()">加载更多 ⬇️</button>
+    </div>
+  </section>
+
+  <section id="tab-stats" class="tab-page hidden">
+    <div id="stats-body"></div>
+    <button class="export-btn" onclick="exportData()">💾 导出数据备份</button>
+    
+    <div class="sync-section">
+      <h3>🌐 在线同步</h3>
+      <p style="font-size:13px;color:var(--text-2);margin-bottom:12px;">将数据同步到云端，多设备访问</p>
+      <button class="sync-btn" onclick="showSyncOptions()">配置同步</button>
+    </div>
+  </section>
+</main>
+
+<button class="fab" onclick="openAdd()">➕</button>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-item on" data-t="today" onclick="switchTab('today')">
+      <div class="nav-icon">📅</div>
+      <span>今日</span>
+    </button>
+    <button class="nav-item" data-t="roles" onclick="switchTab('roles')">
+      <div class="nav-icon">👥</div>
+      <span>角色</span>
+    </button>
+    <button class="nav-item" data-t="stats" onclick="switchTab('stats')">
+      <div class="nav-icon">📊</div>
+      <span>统计</span>
+    </button>
+  </div>
+</nav>
+
+<div class="modal" id="modal-edit">
+  <div class="modal-bg" onclick="closeEdit()"></div>
+  <div class="modal-sheet">
+    <div class="modal-bar"></div>
+    <div class="modal-head">
+      <h2 id="edit-title">新增角色</h2>
+      <button class="modal-close" onclick="closeEdit()">✕</button>
+    </div>
+    <div class="field"><label>服务器</label><input id="edit-server" placeholder="例如：348"></div>
+    <div class="field"><label>账号</label><input id="edit-account" placeholder="例如：1369221"></div>
+    <div class="field"><label>角色名称</label><input id="edit-name" placeholder="可爱的名字"></div>
+    <div class="field"><label>备注（选填）</label><input id="edit-remark" placeholder="例如：主号"></div>
+    <div class="field-row">
+      <div class="field"><label>流失日期</label><input type="date" id="edit-lost" onchange="onLostChange()"></div>
+      <div class="field"><label>回归日期</label><input type="date" id="edit-back"></div>
+    </div>
+    <div class="hint hidden" id="edit-hint"></div>
+    <div class="err hidden" id="edit-err"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost hidden" id="btn-del" onclick="delRole()">删除</button>
+      <button class="btn btn-main" onclick="saveRole()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-choice">
+  <div class="modal-bg" onclick="closeChoice()"></div>
+  <div class="modal-sheet">
+    <div class="modal-bar"></div>
+    <div class="modal-head">
+      <h2>选择操作</h2>
+      <button class="modal-close" onclick="closeChoice()">✕</button>
+    </div>
+    <p style="text-align:center;color:var(--text-2);font-size:14px;font-weight:600;margin-bottom:8px">
+      <span id="choice-name"></span> 该操作啦～
+    </p>
+    <div class="choice-grid">
+      <button class="choice" onclick="doChoice('feed')">
+        <div class="choice-emoji">🍚</div>
+        <div class="choice-title">每日放饭</div>
+        <div class="choice-desc">手动放饭<br>不提醒</div>
+      </button>
+      <button class="choice" onclick="doChoice('lost')">
+        <div class="choice-emoji">💔</div>
+        <div class="choice-title">重新流失</div>
+        <div class="choice-desc">15天后<br>可回归</div>
+      </button>
+      <button class="choice" onclick="doChoice('standby')">
+        <div class="choice-emoji">⏸️</div>
+        <div class="choice-title">暂时待机</div>
+        <div class="choice-desc">暂停提醒<br>时间继续</div>
+      </button>
+    </div>
+    <button class="expand-more" onclick="openChoiceEdit()" style="margin-top:8px">✏️ 只是改个备注</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-help">
+  <div class="modal-bg" onclick="closeHelp()"></div>
+  <div class="modal-sheet">
+    <div class="modal-bar"></div>
+    <div class="modal-head"><h2>使用说明</h2><button class="modal-close" onclick="closeHelp()">✕</button></div>
+    <div style="padding:8px 0">
+      <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--bg);font-size:14px"><span style="color:var(--text-2);font-weight:600">👆 点击卡片</span><span style="font-weight:700">查看或编辑</span></div>
+      <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--bg);font-size:14px"><span style="color:var(--text-2);font-weight:600">💔 流失机制</span><span style="font-weight:700">15天后可回归</span></div>
+      <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--bg);font-size:14px"><span style="color:var(--text-2);font-weight:600">✨ 可回归操作</span><span style="font-weight:700">放饭/流失/待机</span></div>
+      <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--bg);font-size:14px"><span style="color:var(--text-2);font-weight:600">🍚 每日放饭</span><span style="font-weight:700">手动操作</span></div>
+      <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--bg);font-size:14px"><span style="color:var(--text-2);font-weight:600">💾 数据存储</span><span style="font-weight:700">本地浏览器</span></div>
+      <div style="display:flex;justify-content:space-between;padding:14px 0;font-size:14px"><span style="color:var(--text-2);font-weight:600">📤 数据备份</span><span style="font-weight:700">点击顶部导出</span></div>
+    </div>
+    <button class="btn btn-main" onclick="closeHelp()" style="margin-top:8px">知道啦 🌸</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-expand">
+  <div class="modal-bg" onclick="closeExpand()"></div>
+  <div class="modal-sheet">
+    <div class="modal-bar"></div>
+    <div class="modal-head"><h2 id="expand-title">全部角色</h2><button class="modal-close" onclick="closeExpand()">✕</button></div>
+    <div id="expand-body"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal-sync">
+  <div class="modal-bg" onclick="closeSync()"></div>
+  <div class="modal-sheet">
+    <div class="modal-bar"></div>
+    <div class="modal-head"><h2>在线同步方案</h2><button class="modal-close" onclick="closeSync()">✕</button></div>
+    <div style="padding:8px 0">
+      <div style="background:var(--bg);border-radius:var(--radius);padding:16px;margin-bottom:16px;">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">方案1: GitHub Gist (推荐)</h3>
+        <p style="font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:12px;">
+          使用 GitHub Gist 免费存储数据，支持多设备同步。
+        </p>
+        <ol style="font-size:13px;color:var(--text);line-height:1.8;padding-left:20px;">
+          <li>访问 <a href="https://gist.github.com" target="_blank" style="color:var(--primary-dark);">gist.github.com</a></li>
+          <li>创建一个新的 Secret Gist</li>
+          <li>粘贴你的数据，保存</li>
+          <li>复制 Raw 链接，在其他设备导入</li>
+        </ol>
+      </div>
+      
+      <div style="background:var(--bg);border-radius:var(--radius);padding:16px;margin-bottom:16px;">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">方案2: 云盘同步</h3>
+        <p style="font-size:13px;color:var(--text-2);line-height:1.6;">
+          将导出的 JSON 文件放入百度网盘、iCloud、OneDrive 等云盘，
+          通过云盘的文件同步功能在不同设备间共享。
+        </p>
+      </div>
+      
+      <div style="background:var(--bg);border-radius:var(--radius);padding:16px;margin-bottom:16px;">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">方案3: 部署到 Vercel/Netlify</h3>
+        <p style="font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:12px;">
+          将此 HTML 部署到免费静态托管平台，获得固定访问链接。
+        </p>
+        <ol style="font-size:13px;color:var(--text);line-height:1.8;padding-left:20px;">
+          <li>注册 <a href="https://vercel.com" target="_blank" style="color:var(--primary-dark);">vercel.com</a></li>
+          <li>导入此 HTML 文件到 GitHub 仓库</li>
+          <li>在 Vercel 中导入该仓库</li>
+          <li>获得永久在线链接</li>
+        </ol>
+      </div>
+    </div>
+    <button class="btn btn-main" onclick="closeSync()" style="margin-top:8px">知道了</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Default data from Excel
+  const DEFAULT = [
+    {s:"348",n:"小小喵",a:"1369221",l:"",b:"",r:""},
+    {s:"410",n:"井错放心飞",a:"1369221",l:"",b:"",r:""},
+    {s:"407",n:"土豆小饭堂",a:"1369221",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"385",n:"兔兔喵",a:"1369221",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"377",n:"小鱼饼饼",a:"1369221",l:"2026-03-21",b:"2026-04-06",r:""},
+    {s:"374",n:"晚棠小小号",a:"1369221",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"359",n:"有点甜",a:"1369221",l:"2026-04-01",b:"2026-04-17",r:""},
+    {s:"415",n:"喵冷冷",a:"1369221",l:"2026-04-01",b:"2026-04-17",r:""},
+    {s:"375",n:"绫儿小灶",a:"1369221",l:"2026-04-14",b:"2026-04-30",r:""},
+    {s:"352",n:"喵包包",a:"1369221",l:"",b:"",r:""},
+    {s:"373",n:"灰灰灰",a:"yang180",l:"",b:"",r:""},
+    {s:"359",n:"酸酸小饭堂",a:"yang180",l:"2026-04-22",b:"2026-05-08",r:""},
+    {s:"365",n:"喵喵小饭堂",a:"yang180",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"375",n:"绫绫幺",a:"yang180",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"410",n:"井井错",a:"yang180",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"361",n:"喵派饭堂",a:"yang180",l:"",b:"",r:""},
+    {s:"352",n:"小小喵",a:"yang180",l:"2026-04-06",b:"2026-04-22",r:""},
+    {s:"371",n:"喵喵饭堂",a:"yang180",l:"2026-04-07",b:"2026-04-23",r:""},
+    {s:"361",n:"喵包包",a:"yang180",l:"2026-04-08",b:"2026-04-24",r:""},
+    {s:"358",n:"喵喵饭堂",a:"yang180",l:"2026-04-13",b:"2026-04-29",r:""},
+    {s:"367",n:"喵喵小饭堂",a:"yang180",l:"2026-04-13",b:"2026-04-29",r:""},
+    {s:"373",n:"喵喵小饭堂 灰灰",a:"yang180",l:"",b:"",r:""},
+    {s:"357",n:"富贵喵",a:"yang180",l:"2026-04-16",b:"2026-05-02",r:""},
+    {s:"382",n:"喵错错",a:"wbsriot",l:"",b:"",r:""},
+    {s:"407",n:"喵一一",a:"wbsriot",l:"",b:"",r:""},
+    {s:"374",n:"喵棠棠",a:"wbsriot",l:"",b:"",r:""},
+    {s:"375",n:"绫绫贰",a:"wbsriot",l:"",b:"",r:""},
+    {s:"371",n:"敏敏喵",a:"wbsriot",l:"2026-03-30",b:"2026-04-15",r:""},
+    {s:"365",n:"喵包包",a:"wbsriot",l:"2026-03-30",b:"2026-04-15",r:""},
+    {s:"348",n:"小喵呜",a:"wbsriot",l:"2026-04-01",b:"2026-04-17",r:""},
+    {s:"373",n:"小小灰",a:"wbsriot",l:"2026-04-03",b:"2026-04-19",r:""},
+    {s:"394",n:"喵灰灰",a:"wbsriot",l:"2026-04-03",b:"2026-04-19",r:""},
+    {s:"383",n:"喵呜呜",a:"wbsriot",l:"2026-04-03",b:"2026-04-19",r:""},
+    {s:"352",n:"喵包包",a:"wbsriot",l:"2026-04-06",b:"2026-04-22",r:""},
+    {s:"410",n:"问号",a:"wbsriot",l:"2026-04-06",b:"2026-04-22",r:""},
+    {s:"357",n:"喵包包",a:"wbsriot",l:"2026-04-06",b:"2026-04-22",r:""},
+    {s:"361",n:"喵",a:"wbsriot",l:"2026-04-06",b:"2026-04-22",r:""},
+    {s:"369",n:"喵包包",a:"wbsriot",l:"2026-04-06",b:"2026-04-22",r:""},
+    {s:"370",n:"喵包包",a:"wbsriot",l:"2026-04-12",b:"2026-04-28",r:""},
+    {s:"367",n:"喵包包",a:"wbsriot",l:"2026-04-13",b:"2026-04-29",r:""},
+    {s:"411",n:"提提喵",a:"wbsriot",l:"2026-04-13",b:"2026-04-29",r:""},
+    {s:"358",n:"小鱼喵",a:"wbsriot",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"354",n:"喵包包",a:"wbsriot",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"360",n:"喵包包",a:"wbsriot",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"359",n:"酸酸甜甜",a:"wbsriot",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"363",n:"单杀",a:"1806521",l:"2026-04-20",b:"2026-05-06",r:""},
+    {s:"371",n:"敏敏喵",a:"1806521",l:"",b:"",r:""},
+    {s:"373",n:"小灰灰",a:"1806521",l:"",b:"",r:""},
+    {s:"407",n:"今天吃土豆",a:"1806521",l:"",b:"",r:""},
+    {s:"419",n:"问号",a:"1806521",l:"2026-04-20",b:"2026-05-06",r:""},
+    {s:"380",n:"？",a:"1806521",l:"2026-03-16",b:"2026-04-01",r:""},
+    {s:"357",n:"喵富贵",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"365",n:"钱夜白",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"354",n:"灵药",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"359",n:"甜甜喵",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"378",n:"喵喵喵喵",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"381",n:"喵妖妖",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"382",n:"错觉小小号",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"383",n:"喵喵喵喵",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"388",n:"喵崽",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"411",n:"提提资源号",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"399",n:"喵喵喵喵",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"415",n:"冷少专属",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"352",n:"灵药",a:"1806521",l:"2026-04-06",b:"2026-04-22",r:""},
+    {s:"374",n:"晚棠专属",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"375",n:"灵儿小灶",a:"1806521",l:"2026-04-07",b:"2026-04-23",r:""},
+    {s:"368",n:"喵包包",a:"1806521",l:"2026-04-07",b:"2026-04-23",r:""},
+    {s:"385",n:"喵兔兔",a:"1806521",l:"2026-04-07",b:"2026-04-23",r:""},
+    {s:"363",n:"其实是364",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"361",n:"喵牌饭堂",a:"1806521",l:"2026-04-21",b:"2026-05-07",r:""},
+    {s:"379",n:"喵包包",a:"1806521",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"370",n:"小小小灰",a:"1806521",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"410",n:"句号",a:"1806521",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"367",n:"喵喵饭堂",a:"1806521",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"360",n:"喵喵葵",a:"1806521",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"358",n:"小鱼苗",a:"1806521",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"369",n:"喵呜呜",a:"1806521",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"394",n:"喵喵喵喵",a:"1806521",l:"2026-04-19",b:"2026-05-05",r:""},
+    {s:"361",n:"喵包包",a:"yang193",l:"2026-04-08",b:"2026-04-23",r:""},
+    {s:"373",n:"喵喵小饭堂(原灰灰)",a:"yang193",l:"2026-04-15",b:"2026-04-30",r:""}
+  ];
+
+  const KEY = 'canteen_v8';
+  let data = [], editIdx = -1, choiceIdx = -1;
+  let tab = 'today';
+  let fil = { q:'', acc:'', srv:'', st:'' };
+  let sort = 'status';
+  let page = 0, PS = 20;
+
+  const CFG = {
+    normal:  {e:'🍚', t:'tag-normal',  l:'放饭中', u:0, c:'#B8C8A8', c2:'#F0F5EA', bg:'#F0F5EA'},
+    lost:    {e:'💔', t:'tag-lost',    l:'流失中', u:0, c:'#D4A0B8', c2:'#F5E8F0', bg:'#F5E8F0'},
+    ready:   {e:'✨', t:'tag-ready',   l:'可回归', u:1, c:'#E0C8A0', c2:'#FBF5EB', bg:'#FBF5EB'},
+    back:    {e:'🎯', t:'tag-back',    l:'任务中', u:0, c:'#A8C8E0', c2:'#E8F2FA', bg:'#E8F2FA'},
+    back7:   {e:'🎉', t:'tag-back7',   l:'待操作', u:1, c:'#E8B4B8', c2:'#FDF0F2', bg:'#FDF0F2'},
+    standby: {e:'⏸', t:'tag-standby', l:'待命中', u:0, c:'#A8D5C5', c2:'#E8F5F0', bg:'#E8F5F0'}
+  };
+
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+  const diff = (a,b) => { if(!a||!b)return 0; const [y1,m1,d1]=a.split('-').map(Number),[y2,m2,d2]=b.split('-').map(Number); return Math.round((Date.UTC(y1,m1-1,d1)-Date.UTC(y2,m2-1,d2))/864e5); };
+  const add = (d,n) => { if(!d)return''; const x=new Date(d); x.setDate(x.getDate()+n); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`; };
+
+  const status = (item) => {
+    const t = today();
+    if (!item.l) return {...CFG.normal};
+    if (item.st) return {...CFG.standby, sub:`已待机 ${diff(t,item.st)} 天`};
+    const dl = diff(t, item.l);
+    if (dl < 15) { const r=15-dl; return {...CFG.lost, sub:`还剩 ${r} 天`, u:r<=2}; }
+    if (!item.b) return {...CFG.ready, sub:'点击选择操作'};
+    const db = diff(t, item.b);
+    if (db >= 7) return {...CFG.back7, sub:'请选择下一步'};
+    if (db >= 0) return {...CFG.back, sub:`第 ${db+1}/7 天`, u:db>=5};
+    return {...CFG.lost};
+  };
+
+  const load = () => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) { const p=JSON.parse(raw); if(Array.isArray(p)&&p.length){ data=p.map(x=>({...x,st:x.st??null})); return; } }
+    } catch(e) {}
+    data = DEFAULT.map(x => ({...x,st:null}));
+    save();
+  };
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); }
+    catch(e) { if(e.name==='QuotaExceededError') alert('存储满了，请导出备份后清理～'); }
+  };
+
+  const render = () => { stats(); todayView(); listView(); statsView(); };
+
+  const stats = () => {
+    let lost=0, back=0, feed=0, urg=0, ready=0;
+    data.forEach(x => { const s=status(x); if(s.l==='流失中')lost++; if(s.l==='可回归')ready++; if(s.l==='任务中'||s.l==='待操作')back++; if(s.l==='放饭中')feed++; if(s.u)urg++; });
+    $('pill-urgent').textContent = urg;
+    $('pill-total').textContent = data.length;
+    $('pill-lost').textContent = lost;
+    $('pill-back').textContent = back;
+    $('pill-feed').textContent = feed;
+    $('header-sub').textContent = urg ? `${urg} 个待操作 🔔` : ready ? `${ready} 个可回归 ✨` : '今天也要好好吃饭～';
+  };
+
+  const todayView = () => {
+    const el = $('tab-today');
+    const g = {back7:[],ready:[],back:[],normal:[],standby:[]};
+    data.forEach((x,i) => { const s=status(x); if(s.l==='待操作')g.back7.push(i); else if(s.l==='可回归')g.ready.push(i); else if(s.l==='任务中')g.back.push(i); else if(s.l==='放饭中')g.normal.push(i); else if(s.l==='待命中')g.standby.push(i); });
+    if (!data.length) { el.innerHTML = '<div class="empty"><div class="empty-emoji">🍱</div><h3>还没有角色呢</h3><p>点击右下角 ➕ 添加第一个角色吧</p></div>'; return; }
+    const T = {back7:'⚡ 待操作',ready:'✨ 可回归',back:'🎯 任务中',normal:'🍚 放饭中',standby:'⏸ 待命中'};
+    let h = '';
+    Object.entries(g).forEach(([k,idx]) => {
+      if (!idx.length) return;
+      h += `<div class="section-title fade-in">${T[k]} <span style="color:var(--text-3);font-size:13px">(${idx.length})</span></div>`;
+      h += `<div class="fade-in">${idx.slice(0,5).map(i=>card(i)).join('')}</div>`;
+      if (idx.length>5) h += `<button class="expand-more fade-in" onclick="openExpand('${T[k]}',[${idx.slice(5)}])">还有 ${idx.length-5} 个 ${T[k].replace(/[^\u4e00-\u9fa5]/g,'')} ⬇️</button>`;
+    });
+    el.innerHTML = h;
+  };
+
+  const listView = () => {
+    let f = data.filter(x => {
+      const s=status(x);
+      if (fil.q && !x.n.toLowerCase().includes(fil.q.toLowerCase())) return false;
+      if (fil.acc && x.a!==fil.acc) return false;
+      if (fil.srv && x.s!==fil.srv) return false;
+      if (fil.st) {
+        if (fil.st==='lost' && s.l!=='流失中') return false;
+        if (fil.st!=='lost' && s.l!==CFG[fil.st]?.l) return false;
+      }
+      return true;
+    });
+    f.sort((a,b) => {
+      if (sort==='status') { const sa=status(a),sb=status(b),o=['待操作','可回归','任务中','流失中','放饭中','待命中']; return (o.indexOf(sa.l)||99)-(o.indexOf(sb.l)||99); }
+      if (sort==='name') return a.n.localeCompare(b.n,'zh-CN');
+      if (sort==='server') return parseInt(a.s)-parseInt(b.s);
+      return a.a.localeCompare(b.a);
+    });
+    const pg = f.slice(0,(page+1)*PS);
+    const el = $('list-body'), info = $('list-count'), more = $('load-more');
+    if (!f.length) { el.innerHTML = '<div class="empty"><div class="empty-emoji">🔍</div><h3>没有找到</h3><p>换个筛选条件试试～</p></div>'; info.textContent=''; more.classList.add('hidden'); return; }
+    info.textContent = `显示 ${pg.length} / ${f.length} 个`;
+    el.innerHTML = pg.map(x => card(data.indexOf(x))).join('');
+    more.classList.toggle('hidden', f.length <= (page+1)*PS);
+  };
+
+  const statsView = () => {
+    const c = {normal:0,lost:0,ready:0,back:0,back7:0,standby:0};
+    data.forEach(x => { const s=status(x); if(s.l==='放饭中')c.normal++; else if(s.l==='流失中')c.lost++; else if(s.l==='可回归')c.ready++; else if(s.l==='任务中')c.back++; else if(s.l==='待操作')c.back7++; else if(s.l==='待命中')c.standby++; });
+    const acc = Object.entries(data.reduce((m,x)=>({...m,[x.a]:(m[x.a]||0)+1}),{})).sort((a,b)=>b[1]-a[1]);
+    $('stats-body').innerHTML = `
+      <div class="stat-grid fade-in">
+        <div class="stat-box" style="--box-color:#9B8EC4;--box-color-2:#B8A8D8"><div class="stat-num">${data.length}</div><div class="stat-label">总角色</div></div>
+        <div class="stat-box" style="--box-color:#E8B4B8;--box-color-2:#FDF0F2"><div class="stat-num">${c.back7}</div><div class="stat-label">待操作</div></div>
+        <div class="stat-box" style="--box-color:#A8C8E0;--box-color-2:#E8F2FA"><div class="stat-num">${c.back}</div><div class="stat-label">任务中</div></div>
+        <div class="stat-box" style="--box-color:#E0C8A0;--box-color-2:#FBF5EB"><div class="stat-num">${c.ready}</div><div class="stat-label">可回归</div></div>
+        <div class="stat-box" style="--box-color:#D4A0B8;--box-color-2:#F5E8F0"><div class="stat-num">${c.lost}</div><div class="stat-label">流失中</div></div>
+        <div class="stat-box" style="--box-color:#B8C8A8;--box-color-2:#F0F5EA"><div class="stat-num">${c.normal}</div><div class="stat-label">放饭中</div></div>
+      </div>
+      <div class="section-title fade-in">账号分布</div>
+      <div class="fade-in">${acc.map(([a,n])=>`<div class="card" style="--card-color:#A8C8E0;--card-color-2:#E8F2FA;--card-bg:#E8F2FA"><div class="card-avatar" style="background:#E8F2FA">👤</div><div class="card-body"><div class="card-name">${a}</div><div class="card-meta">${n} 个角色</div></div><div class="card-tag tag-normal">${n} 个</div></div>`).join('')}</div>`;
+  };
+
+  const card = (i) => cardHTML(data[i], i, status(data[i]));
+
+  const cardHTML = (item, idx, st) => {
+    let prog = '';
+    if (st.l==='任务中' && item.b) {
+      const d = Math.min(diff(today(),item.b)+1, 7);
+      prog = `<div class="card-progress"><div class="progress-track"><div class="progress-fill" style="width:${(d/7)*100}%;background:linear-gradient(90deg,${st.c},${st.c2})"></div></div><div class="progress-text">${d}/7</div></div>`;
+    }
+    return `<div class="card ${st.u?'urgent':''}" style="--card-color:${st.c};--card-color-2:${st.c2};--card-bg:${st.bg}" onclick="tap(${idx})">
+      <div class="card-avatar" style="background:${st.bg}">${st.e}${st.u?'<div class="badge"></div>':''}</div>
+      <div class="card-body">
+        <div class="card-name">${item.n}</div>
+        <div class="card-meta">${item.s}服<span class="divider"></span>${item.a}${item.r?` · ${item.r}`:''}</div>
+        ${prog}
+      </div>
+      <div class="card-tag ${st.t}">${st.l}${st.sub?`<br><span style="font-size:10px;opacity:0.7;font-weight:600">${st.sub}</span>`:''}</div>
+    </div>`;
+  };
+
+  const initFilters = () => {
+    const sa = $('sel-account'), ss = $('sel-server');
+    sa.length = ss.length = 1;
+    [...new Set(data.map(x=>x.a))].sort().forEach(x=>sa.add(new Option(x,x)));
+    [...new Set(data.map(x=>x.s))].sort((a,b)=>a-b).forEach(x=>ss.add(new Option(x+'服',x)));
+  };
+  const filterSearch = () => { fil.q = $('inp-search').value; page=0; listView(); };
+  const filterAccount = () => { fil.acc = $('sel-account').value; page=0; listView(); };
+  const filterServer = () => { fil.srv = $('sel-server').value; page=0; listView(); };
+  const changeSort = () => { sort = $('sel-sort').value; page=0; listView(); };
+  const filterStatus = (s) => { fil.st = s; document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.f===s)); page=0; listView(); };
+  const loadMore = () => { page++; listView(); };
+
+  const switchTab = (t) => {
+    tab = t; window.scrollTo({top:0,behavior:'smooth'});
+    document.querySelectorAll('.nav-item').forEach(x => x.classList.toggle('on', x.dataset.t===t));
+    document.querySelectorAll('.tab-page').forEach(x => x.classList.add('hidden'));
+    $(`tab-${t}`).classList.remove('hidden');
+    page=0; if (t==='today') todayView(); else if (t==='roles') listView(); else if (t==='stats') statsView();
+  };
+
+  const tap = (i) => {
+    const s = status(data[i]);
+    if (s.l==='可回归'||s.l==='待操作'||s.l==='待命中') { choiceIdx=i; $('choice-name').textContent=data[i].n; open('modal-choice'); }
+    else openEdit(i);
+  };
+
+  const open = (id) => { $(id).classList.add('open'); document.body.style.overflow='hidden'; };
+  const close = (id) => { $(id).classList.remove('open'); document.body.style.overflow=''; };
+
+  const openAdd = () => {
+    editIdx = -1; $('edit-title').textContent = '新增角色'; $('btn-del').classList.add('hidden');
+    ['edit-server','edit-account','edit-name','edit-remark','edit-lost','edit-back'].forEach(id=>$(id).value='');
+    $('edit-hint').classList.add('hidden'); $('edit-err').classList.add('hidden'); open('modal-edit');
+  };
+
+  const openEdit = (i) => {
+    editIdx = i; const x = data[i]; $('edit-title').textContent = '编辑角色'; $('btn-del').classList.remove('hidden');
+    $('edit-server').value = x.s; $('edit-account').value = x.a; $('edit-name').value = x.n; $('edit-remark').value = x.r||'';
+    $('edit-lost').value = x.l||''; $('edit-back').value = x.b||''; $('edit-hint').classList.add('hidden'); $('edit-err').classList.add('hidden');
+    open('modal-edit');
+  };
+
+  const closeEdit = () => { close('modal-edit'); editIdx=-1; };
+  const closeHelp = () => close('modal-help');
+  const closeExpand = () => close('modal-expand');
+  const showHelp = () => open('modal-help');
+  const showSyncOptions = () => open('modal-sync');
+  const closeSync = () => close('modal-sync');
+  const openChoice = () => open('modal-choice');
+  const closeChoice = () => { choiceIdx=-1; close('modal-choice'); };
+  const openChoiceEdit = () => { closeChoice(); openEdit(choiceIdx); };
+
+  const onLostChange = () => {
+    const l = $('edit-lost').value;
+    if (!l) { $('edit-back').value=''; $('edit-hint').classList.add('hidden'); return; }
+    const b = add(l, 15); $('edit-back').value = b; $('edit-hint').textContent = `💡 回归日期已自动设为 ${b}`; $('edit-hint').classList.remove('hidden');
+    setTimeout(()=>$('edit-hint').classList.add('hidden'), 4000);
+  };
+
+  const saveRole = () => {
+    const s=$('edit-server').value.trim(), a=$('edit-account').value.trim(), n=$('edit-name').value.trim(), r=$('edit-remark').value.trim(), l=$('edit-lost').value, b=$('edit-back').value;
+    if (!s||!a||!n) { $('edit-err').textContent='请填写服务器、账号和角色名称'; $('edit-err').classList.remove('hidden'); return; }
+    $('edit-err').classList.add('hidden');
+    if (editIdx>=0) { const oldSt=data[editIdx].st; data[editIdx]={...data[editIdx],s,a,n,r,l,b}; data[editIdx].st=l?oldSt:null; }
+    else data.push({s,a,n,r,l,b,st:null});
+    save(); closeEdit(); render(); initFilters();
+  };
+
+  const delRole = () => {
+    if (editIdx<0 || !confirm('确定要删除这个角色吗？🥺')) return;
+    data.splice(editIdx, 1); save(); closeEdit(); render(); initFilters();
+  };
+
+  const doChoice = (act) => {
+    if (choiceIdx<0) return; const t=today(), x=data[choiceIdx];
+    if (act==='feed') { x.l=''; x.b=''; x.st=null; }
+    else if (act==='lost') { 
+      // Fixed: When re-opening lost status, lost date = today
+      x.l=t; x.b=''; x.st=null; 
+    }
+    else if (act==='standby') { x.st=t; x.b=''; }
+    save(); closeChoice(); render();
+  };
+
+  const openExpand = (title, idx) => { $('expand-title').textContent = title; $('expand-body').innerHTML = idx.map(i=>card(i)).join(''); open('modal-expand'); };
+
+  const exportData = () => {
+    const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = `角色饭堂_${today()}.json`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+  };
+
+  const $ = id => document.getElementById(id);
+
+  document.addEventListener('keydown', e => {
+    if (e.key==='Escape') {
+      for (const id of ['modal-edit','modal-choice','modal-help','modal-expand','modal-sync']) {
+        if ($(id).classList.contains('open')) { close(id); if(id==='modal-edit')editIdx=-1; if(id==='modal-choice')choiceIdx=-1; break; }
+      }
+    }
+  });
+
+  window.switchTab = switchTab;
+  window.tap = tap;
+  window.openAdd = openAdd;
+  window.openEdit = openEdit;
+  window.closeEdit = closeEdit;
+  window.saveRole = saveRole;
+  window.delRole = delRole;
+  window.showHelp = showHelp;
+  window.closeHelp = closeHelp;
+  window.showSyncOptions = showSyncOptions;
+  window.closeSync = closeSync;
+  window.onLostChange = onLostChange;
+  window.doChoice = doChoice;
+  window.closeChoice = closeChoice;
+  window.openChoiceEdit = openChoiceEdit;
+  window.filterSearch = filterSearch;
+  window.filterAccount = filterAccount;
+  window.filterServer = filterServer;
+  window.changeSort = changeSort;
+  window.filterStatus = filterStatus;
+  window.loadMore = loadMore;
+  window.openExpand = openExpand;
+  window.closeExpand = closeExpand;
+  window.exportData = exportData;
+
+  load(); render(); initFilters();
+})();
+</script>
+</body>
+</html>
