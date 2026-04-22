@@ -1,37 +1,59 @@
+
+
+
 # canteen
 
-#### 介绍
-🍱 角色饭堂
+🍱 角色饭堂 - 一个简单的角色选择与管理工作应用
 
-#### 软件架构
-软件架构说明
+## 简介
 
+canteen（角色饭堂）是一款轻量级的 Web 应用，帮助你管理和选择各种角色，类似于"今天吃什么"的_random选择_工具，但更加丰富和可定制化。
 
-#### 安装教程
+## 功能特点
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+### 主要功能
 
-#### 使用说明
+- **今日选择** - 快速从预设角色中随机选择
+- **角色管理** - 完整角色 CRUD 操作，支持筛选和搜索
+- **数据统计** - 查看选择历史和统计数据
+- **数据同步** - 支持跨设备数据同步
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+### UI 特性
 
-#### 参与贡献
+- 简洁美观的移动端优先界面
+- 多种筛选条件（颜色标签、类型等）
+- 支持 Emoji 表情图标
+- 可扩展的角色展示
+- 完整的数据导入导出
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+## 使用说明
 
+### 基础操作
 
-#### 特技
+1. **选择角色** - 在首页点击"开始选择"随机抽取一个角色
+2. **管理角色** - 进入角色标签页，可添加、编辑、删除角色
+3. **筛选角色** - 使用筛选器和搜索框快速定位
+4. **查看统计** - 统计页面查看历史选择记录
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+### 数据操作
+
+- 点击同步按钮进行数据备份和恢复
+- 长按角色卡片进行快速编辑
+
+## 技术栈
+
+- 原生 HTML/CSS/JavaScript
+- 无需后端，纯前端应用
+- LocalStorage 本地存储
+- 支持数据导入导出
+
+## 参与贡献
+
+1. Fork 本仓库
+2. 新建 Feat_xxx 分支
+3. 提交代码
+4. 新建 Pull Request
+
+## 开源协议
+
+本项目仅供学习交流使用。
